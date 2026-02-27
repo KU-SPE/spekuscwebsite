@@ -1,0 +1,1609 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Playfair Display", serif;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: 100vh;
+    color: white;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: linear-gradient(to right, rgb(34, 34, 44), rgb(5, 34, 199));
+}
+
+
+header {
+    background: linear-gradient(to right, rgb(34, 34, 44), rgb(5, 34, 199));
+    height: 65px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-logo img {
+    height: 45px;
+    background-color: white;
+    border-radius: 5px;
+    padding: 2px;
+}
+
+.header-site-name {
+    font-size: 14px;
+    font-style: oblique;
+    font-weight: bold;
+    color: white;
+}
+
+.header-utils {
+    display: flex;
+    width: 120px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+.header-utils a {
+    color: white;
+    text-decoration: none;
+    font: inherit;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.header-utils .fa-bars {
+    cursor: pointer;
+}
+
+/* ─── LANDING PAGE WRAPPER ─── */
+.container-landing-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;   /* anchor for the absolute nav-bar */
+}
+
+/* ─── WHITE TOP SECTION ─── */
+.landing-image {
+    background: white;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 290px;        /* increased from 220px — gives image room to sit correctly */
+    padding-bottom: 48px;     /* reserves space for announcement banner height at bottom */
+}
+
+/* ─── THE STRADDLING IMAGE ─── */
+/*
+    IMAGE_SIZE = 280px
+    Half of that = 140px
+    So bottom: -140px pushes it exactly halfway into .landing-text
+*/
+
+.landing-image-inner {
+    width: calc(100% - 15vw - 20px);
+    padding: 30px 50px;
+    flex: 1;                  /* grows to fill available space above the banner */
+}
+
+/* ─── CIRCULAR VIEWPORT — unchanged from your current code ─── */
+.image {
+    position: absolute;
+    top: -170px;                /* pulls image upward out of landing-text */
+    left: 50%;                  /* center of .landing-text — no nav subtraction needed */
+    transform: translateX(-50%);
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 5px solid white;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* ─── SLIDING TRACK ─── */
+.image-track {
+    display: flex;
+    flex-direction: row;
+    width: calc(340px * 4);         /* 340px × number of slides — update if you add more */
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);  /* smooth slide */
+    will-change: transform;         /* hints to browser to GPU-accelerate this element */
+}
+
+/* ─── INDIVIDUAL SLIDES ─── */
+.image-slide {
+    width: 340px;
+    height: 340px;
+    flex-shrink: 0;                 /* prevents slides from compressing */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.landing-identity {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.identity-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.identity-logo img {
+    height: 70px;
+    object-fit: contain;
+}
+
+.identity-logo span {
+    font-size: 0.75rem;
+    color: rgba(34, 34, 44, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+.identity-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    flex: 1;               /* takes up the space between the two logos */
+    padding: 0 20px;
+}
+
+.welcome-title {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    color: rgb(34, 34, 44);
+    margin: 0;
+}
+
+.welcome-subtitle {
+    font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+    color: rgba(34, 34, 44, 0.65);
+    font-style: italic;
+    margin: 0;
+}
+
+/* ─── ANNOUNCEMENT BANNER ─── */
+.announcement-banner {
+    position: absolute;       /* pins to bottom of .landing-image */
+    bottom: 0;
+    left: 0;
+    width: 100%;              /* now truly full width */
+    height: 48px;
+    background: linear-gradient(to right, rgb(34, 34, 44), rgb(5, 34, 199));
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow: hidden;
+}
+
+
+.announcement-icon {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1rem;
+    flex-shrink: 0;        /* icon never shrinks */
+}
+
+.announcement-track {
+    position: relative;
+    flex: 1;
+    height: 24px;          /* one line of text tall */
+}
+
+.announcement {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.announcement.active {
+    opacity: 1;
+}
+
+.announcement a {
+    color: rgba(255, 215, 0, 0.9);   /* gold — stands out without being aggressive */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.announcement a:hover {
+    text-decoration: underline;
+}
+
+/* ─── BLUE BOTTOM SECTION ─── */
+.landing-text {
+    position: relative;
+    width: calc(100% - 15vw - 20px);
+    min-height: 60vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 40px;
+    padding-top: 200px;             /* 170px clears the image + 30px breathing room */
+    text-align: center;
+}
+
+.landing-text-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex: 1;                         /* takes remaining space after wotd card */
+    text-align: center;
+}
+
+/* ─── TEXT INSIDE LANDING-TEXT ─── */
+.landing-text-content h1 {
+    font-size: clamp(1.5rem, 3vw, 2.8rem);
+    margin: 0;
+}
+
+.landing-text-content h2 {
+    font-size: clamp(1rem, 2vw, 1.8rem);
+    font-weight: 400;
+    margin: 0;
+}
+
+.landing-text-content .tagline {
+    font-size: clamp(0.85rem, 1.5vw, 1.2rem);
+    font-style: italic;
+    opacity: 0.85;
+    margin: 0;
+}
+
+/* ─── WORD OF THE DAY CARD ─── */
+.wotd-card {
+    width: 500px;
+    flex-shrink: 0;                  /* card never shrinks below 340px */
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.wotd-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.13);
+}
+
+/* ─── CARD HEADER ─── */
+.wotd-header {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wotd-header i {
+    font-size: 0.85rem;
+    color: rgba(255, 215, 0, 0.9);   /* gold — matches the motm badge */
+}
+
+/* ─── CARD BODY ─── */
+.wotd-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+}
+
+/* ─── LEFT COLUMN ─── */
+.wotd-left {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 110px;        /* locks left column width so definition doesn't squash it */
+    flex-shrink: 0;
+}
+
+.wotd-word {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.wotd-pronunciation {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-style: italic;
+}
+
+.wotd-category {
+    font-size: 0.7rem;
+    color: rgba(255, 215, 0, 0.75);  /* subtle gold for category tag */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+/* ─── DIVIDER ─── */
+.wotd-divider {
+    width: 1px;
+    align-self: stretch;     /* stretches to full height of the card body */
+    background: rgba(255, 255, 255, 0.15);
+    flex-shrink: 0;
+}
+
+/* ─── DEFINITION ─── */
+.wotd-definition {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+    margin: 0;
+    flex: 1;
+}
+
+/* ─── FLOATING NAV BAR ─── */
+/* ─── NAV BAR — DESKTOP ─── */
+.nav-bar {
+    position: fixed;
+    width: 15vw;
+    min-width: 180px;
+    top: 85px;
+    right: 0;
+    height: calc(100vh - 105px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: linear-gradient(
+        135deg,
+        rgba(34, 34, 44, 0.55),
+        rgba(5, 34, 199, 0.45)
+    );
+    backdrop-filter: blur(38px);
+    -webkit-backdrop-filter: blur(38px);
+    border: 1px solid rgba(245, 245, 220, 0.25);  /* beige, softened */
+    border-radius: 15px 0 0 15px;                  /* flat on right, rounded on left */
+    z-index: 200;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* ─── NAV BRANDING ─── */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 16px 16px 16px;
+    flex-shrink: 0;
+}
+
+.nav-brand-logo {
+    height: 42px;
+    width: 42px;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.nav-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nav-brand-name {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.nav-brand-sub {
+    font-size: 0.65rem;
+    color: rgba(245, 245, 220, 0.6);  /* beige muted */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* ─── DIVIDER ─── */
+.nav-divider {
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(245, 245, 220, 0.3),
+        transparent
+    );
+    margin: 4px 16px;
+    flex-shrink: 0;
+}
+
+/* ─── CLOSE BUTTON — hidden on desktop ─── */
+.nav-close {
+    display: none;
+}
+
+/* ─── NAV LIST ─── */
+.nav-list {
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow-y: auto;           /* scrollable if items overflow */
+    flex: 1;
+}
+
+/* hide scrollbar visually but keep functionality */
+.nav-list::-webkit-scrollbar {
+    width: 3px;
+}
+
+.nav-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.nav-list::-webkit-scrollbar-thumb {
+    background: rgba(245, 245, 220, 0.2);
+    border-radius: 3px;
+}
+
+/* ─── NAV ITEM ─── */
+.nav-item {
+    width: 100%;
+    position: relative;
+}
+
+/* ─── ACTIVE INDICATOR ─── */
+.nav-item.active > .nav-link {
+    background: rgba(245, 245, 220, 0.12);   /* beige tint */
+    border-left: 3px solid beige;
+    padding-left: 17px;                       /* compensates for border width */
+    color: beige;
+}
+
+.nav-item.active > .nav-link i {
+    color: beige;
+}
+
+/* ─── NAV LINK ─── */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.82rem;
+    border-left: 3px solid transparent;      /* invisible border — maintains layout */
+    border-radius: 0 8px 8px 0;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-left-color: rgba(245, 245, 220, 0.4);
+}
+
+/* ─── ICONS ─── */
+.nav-link i {
+    font-size: 1.1rem;                        /* bigger icons */
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover i {
+    color: white;
+}
+
+/* ─── CHEVRON ─── */
+.nav-chevron {
+    font-size: 0.65rem !important;
+    width: auto !important;
+    margin-left: auto;                        /* pushes chevron to far right */
+    transition: transform 0.3s ease !important;
+}
+
+.has-dropdown.open .nav-chevron {
+    transform: rotate(180deg);               /* flips when dropdown is open */
+}
+
+/* ─── DROPDOWN ─── */
+.dropdown {
+    display: none;
+    list-style: none;
+    padding: 4px 0 4px 52px;               /* indented past the icon */
+    margin: 0;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.dropdown.open {
+    display: block;
+}
+
+.dropdown li a {
+    display: block;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.dropdown li a:hover {
+    color: beige;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── CTA JOIN SPE ─── */
+.nav-link--cta {
+    margin: 8px 12px;
+    padding: 10px 16px !important;
+    background: rgba(5, 34, 199, 0.5);
+    border: 1px solid rgba(245, 245, 220, 0.35) !important;
+    border-radius: 10px !important;
+    justify-content: center;
+    font-weight: 700;
+    color: white !important;
+}
+
+.nav-link--cta:hover {
+    background: rgba(5, 34, 199, 0.85) !important;
+    border-color: beige !important;
+}
+
+/* ─── OVERLAY ─── */
+.nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;                               /* covers entire viewport */
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 150;                           /* below nav (200) above content */
+    backdrop-filter: blur(2px);
+}
+
+.nav-overlay.active {
+    display: block;
+}
+
+/* ─── SOCIAL STRIP ─── */
+.social-strip {
+    width: calc(100% - 15vw - 20px);   /* same content zone as everything else */
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-strip-title {
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 700;
+    color: white;
+    margin: 0;
+    text-align: center;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ─── GRID OF FOUR CARDS ─── */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+}
+
+/* ─── BASE CARD ─── */
+.social-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    text-decoration: none;
+    transition: transform 0.2s ease,
+                background 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.social-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ─── ICON WRAPPER ─── */
+.social-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    transition: background 0.2s ease;
+}
+
+/* ─── TEXT INFO ─── */
+.social-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.social-platform {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: white;
+}
+
+.social-handle {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ─── PLATFORM BRAND COLORS ON HOVER ─── */
+
+/* Facebook — blue */
+.social-card--facebook:hover {
+    border-color: rgba(24, 119, 242, 0.6);
+    background: rgba(24, 119, 242, 0.12);
+    box-shadow: 0 8px 24px rgba(24, 119, 242, 0.2);
+}
+.social-card--facebook:hover .social-icon-wrap {
+    background: rgba(24, 119, 242, 0.3);
+}
+
+/* LinkedIn — blue */
+.social-card--linkedin:hover {
+    border-color: rgba(10, 102, 194, 0.6);
+    background: rgba(10, 102, 194, 0.12);
+    box-shadow: 0 8px 24px rgba(10, 102, 194, 0.2);
+}
+.social-card--linkedin:hover .social-icon-wrap {
+    background: rgba(10, 102, 194, 0.3);
+}
+
+/* Twitter / X — white/black */
+.social-card--twitter:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+}
+.social-card--twitter:hover .social-icon-wrap {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Instagram — pink/purple gradient */
+.social-card--instagram:hover {
+    border-color: rgba(225, 48, 108, 0.6);
+    background: rgba(225, 48, 108, 0.1);
+    box-shadow: 0 8px 24px rgba(225, 48, 108, 0.2);
+}
+.social-card--instagram:hover .social-icon-wrap {
+    background: linear-gradient(
+        45deg,
+        rgba(253, 88, 33, 0.4),
+        rgba(225, 48, 108, 0.4),
+        rgba(131, 58, 180, 0.4)
+    );
+}
+
+/* ─── SPONSORS SECTION ─── */
+.sponsors-section {
+    width: calc(100% - 15vw - 20px);
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sponsors-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+    text-align: center;
+}
+
+.sponsors-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── SPONSORS GRID ─── */
+.sponsors-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 100%;
+}
+
+/* ─── INDIVIDUAL SPONSOR ─── */
+.sponsor-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 60px;
+    flex: 1;
+    transition: opacity 0.2s ease;
+}
+
+.sponsor-item:hover {
+    opacity: 0.8;
+}
+
+.sponsor-logo {
+    height: 60px;
+    max-width: 180px;
+    object-fit: contain;
+    /* filter: brightness(0) invert(1);   converts any logo to white */
+    opacity: 0.75;
+    transition: opacity 0.2s ease;
+}
+
+.sponsor-item:hover .sponsor-logo {
+    opacity: 1;
+}
+
+.sponsor-name {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* ─── VERTICAL SEPARATOR BETWEEN SPONSORS ─── */
+.sponsors-separator {
+    width: 1px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    flex-shrink: 0;
+}
+
+
+.footer {
+    background: rgba(0, 0, 0, 0.3);   /* dark overlay on top of body gradient */
+    width: 100%;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-brand img {
+    height: 40px;
+    background: white;
+    border-radius: 5px;
+    padding: 2px;
+}
+
+.footer-brand p {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: 8px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.stats-bar {
+    width: calc(100% - 15vw - 20px);   /* same zone as landing-text, avoids nav */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 50px 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.stat-number {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: clamp(0.75rem, 1.2vw, 1rem);
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ─── SHARED SECTION STYLES ─── */
+.events-section,
+.leadership-section,
+.motm-section,
+.blog-section {
+    width: calc(100% - 15vw - 20px);
+    padding: 70px 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 700;
+    margin: 0;
+}
+
+.section-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease;
+}
+
+.section-link:hover {
+    color: white;
+}
+
+/* ─── EVENTS GRID ─── */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.event-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.event-card-image {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgba(255, 255, 255, 0.1); /* fallback if image missing */
+}
+
+.event-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.event-date {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.event-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+}
+
+.event-desc {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.event-btn {
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 8px 18px;
+    background: rgba(5, 34, 199, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: background 0.2s ease;
+}
+
+.event-btn:hover {
+    background: rgba(5, 34, 199, 0.9);
+}
+
+.slider-wrapper {
+    width: 100%;
+}
+
+/* ─── EVENTS GRID — desktop ─── */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+
+/* ─── LEADERSHIP GRID ─── */
+.leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.leader-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.leader-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.leader-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.leader-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+}
+
+.leader-role {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+/* ─── MEMBER OF THE MONTH ─── */
+.motm-card {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 40px 50px;
+}
+
+.motm-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;        /* prevents photo from shrinking if text is long */
+}
+
+.motm-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.motm-badge {
+    font-size: 0.8rem;
+    color: rgba(255, 215, 0, 0.9);   /* gold tone for the star badge */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.motm-name {
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    font-weight: 700;
+    margin: 0;
+}
+
+.motm-role {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.motm-quote {
+    margin: 10px 0 0 0;
+    padding-left: 16px;
+    border-left: 3px solid rgba(255, 255, 255, 0.3);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+}
+
+/* ─── BLOG GRID ─── */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.blog-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.blog-card-image {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.blog-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.blog-date {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.blog-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+    line-height: 1.4;
+}
+
+.blog-excerpt {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ─── BLOG GRID — desktop ─── */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 768px) {
+
+    /* ─── HEADER ─── */
+    header {
+        position: fixed;         
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 56px;
+        z-index: 300;            /* above everything including nav overlay */
+        padding: 0 16px;
+    }
+
+    /* ─── PUSH CONTENT BELOW FIXED HEADER ─── */
+    .container-main {
+        padding-top: 56px;       /* exactly the mobile header height */
+    }
+
+    .header-logo img {
+        height: 36px;           /* slightly smaller logo on mobile */
+    }
+
+    .header-site-name {
+        font-size: 12px;        /* slightly smaller text */
+    }
+
+    .header-utils {
+        width: auto;            /* was fixed 120px — auto shrinks to content */
+        gap: 12px;
+        padding: 0;
+    }
+
+    /* Hide Login and EN on mobile — not useful on small screens */
+    .header-utils .header-link {
+        display: none;
+    }
+
+    /* Show hamburger — it may already be visible but make sure */
+    .header-utils .fa-bars {
+        display: block;
+        font-size: 1.3rem;
+        color: white;
+        cursor: pointer;
+    }
+
+    /* ─── NAV BAR ─── */
+    .nav-bar {
+        top: 0;
+        height: 100vh;
+        width: 75vw;
+        max-width: 320px;
+        border-radius: 0 0 0 15px;
+        transform: translateX(100%);
+    }
+
+    .nav-bar.open {
+        transform: translateX(0);
+    }
+
+    .nav-close {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        width: 100%;
+        padding: 16px 16px 8px 16px;
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.4rem;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: color 0.2s ease;
+    }
+
+    .nav-close:hover {
+        color: white;
+    }
+
+
+    /* ─── HIDE WHITE SECTION ON MOBILE ─── */
+    .landing-image {
+        display: none;
+    }
+
+    /* ─── REPOSITION STRADDLING IMAGE ─── */
+    .image {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        width: 100vw;
+        height: 60vw;
+        border-radius: 10px;
+        border: none;
+        margin: 10px 0 24px 0;
+        order: 0;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    /* ─── LANDING TEXT ADJUSTS ─── */
+    .landing-text {
+        flex-direction: column;
+        align-items: center;
+        padding: 0 20px 40px 20px;              /* remove ALL desktop padding — image is in flow now */
+        gap: 30px;
+        min-height: auto;
+        width: 100%;
+    }
+
+    /* ─── IMAGE TRACK ADJUSTS ─── */
+    .image-track {
+        width: calc(100vw * 4);      /* 90vw × number of slides */
+        transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+     .image-slide {
+        width: 100vw;
+        height: 60vw;               /* matches .image height */
+        flex-shrink: 0;
+    }
+
+    /* ─── ALL CONTENT ZONES — full width on mobile ─── */
+    .landing-image,
+    .landing-text,
+    .stats-bar,
+    .events-section,
+    .leadership-section,
+    .motm-section,
+    .blog-section,
+    .social-strip {
+        width: 100%;
+    }
+
+    /* text content moves to top — order: 1 */
+    /* ─── TEXT CONTENT ─── */
+    .landing-text-content {
+        order: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;                   /* space between h1, h2 and tagline */
+        text-align: center;
+    }
+
+    /* ─── WOTD CARD ─── */
+   .wotd-card {
+        order: 2;
+        width: 100%;
+        margin: 0;                   /* gap on parent handles spacing now */
+        border-radius: 5px;
+    }
+
+    /* ─── CARD BODY STACKS VERTICALLY ─── */
+    .wotd-body {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    /* ─── LEFT COLUMN LOSES FIXED WIDTH ─── */
+    .wotd-left {
+        min-width: unset;
+        width: 100%;
+        gap: 4px;
+    }
+
+    /* ─── HIDE PRONUNCIATION AND CATEGORY ON MOBILE ─── */
+    .wotd-pronunciation {
+        display: none;
+    }
+
+    .wotd-category {
+        display: none;
+    }
+
+    /* ─── WORD GETS SLIGHTLY BIGGER — more room now ─── */
+    .wotd-word {
+        font-size: 1.3rem;
+    }
+
+    /* ─── DIVIDER BECOMES HORIZONTAL ─── */
+    .wotd-divider {
+        width: 100%;
+        height: 1px;
+        align-self: auto;
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* ─── DEFINITION TAKES FULL WIDTH ─── */
+    .wotd-definition {
+        width: 100%;
+        font-size: 0.85rem;
+        line-height: 1.7;
+        padding: 0;
+    }
+
+
+     .stats-bar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);   /* 2 columns */
+        gap: 0;
+        padding: 0;
+    }
+
+    .stat-item {
+        padding: 30px 20px;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Remove right border on even items (right column) */
+    .stat-item:nth-child(even) {
+        border-right: none;
+    }
+
+    /* Remove bottom border on last two items (bottom row) */
+    .stat-item:nth-child(3),
+    .stat-item:nth-child(4) {
+        border-bottom: none;
+    }
+
+    .stat-number {
+        font-size: clamp(2rem, 8vw, 3rem);
+    }
+
+    .stat-label {
+        font-size: 0.7rem;
+    }
+
+    /* ─── LEADERSHIP ─── */
+    .leadership-section {
+        padding: 50px 20px;
+    }
+
+    .leadership-grid {
+        grid-template-columns: repeat(2, 1fr);   /* was 4 columns, now 2x2 */
+        gap: 16px;
+    }
+
+    .leader-photo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .leader-name {
+        font-size: 0.9rem;
+    }
+
+    .leader-role {
+        font-size: 0.72rem;
+    }
+
+    /* ─── EVENTS + BLOG SECTIONS ─── */
+    .events-section,
+    .blog-section {
+        padding: 50px 0 50px 20px;  /* left padding only — right edge bleeds */
+        overflow: hidden;
+    }
+
+    .events-section .section-header,
+    .blog-section .section-header {
+        padding-right: 20px;        /* header stays padded on both sides */
+    }
+
+    /* ─── SLIDER WRAPPER ─── */
+    .slider-wrapper {
+        overflow-x: auto;           /* horizontal scroll */
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;   /* smooth momentum scroll on iOS */
+        scrollbar-width: none;      /* hide scrollbar on Firefox */
+        padding-bottom: 16px;       /* breathing room below cards */
+        /* margin-right: -20px;        bleeds to right edge of screen */
+    }
+
+    .slider-wrapper::-webkit-scrollbar {
+        display: none;              /* hide scrollbar on Chrome/Safari */
+    }
+
+    /* ─── EVENTS GRID BECOMES HORIZONTAL ROW ─── */
+    .events-grid {
+        grid-template-columns: unset;   /* remove desktop grid */
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+        width: max-content;             /* expands to fit all cards in a row */
+    }
+
+    .event-card {
+        width: 75vw;                    /* each card is 75% of screen width */
+        max-width: 300px;
+        flex-shrink: 0;
+    }
+
+    /* ─── BLOG GRID BECOMES HORIZONTAL ROW ─── */
+    .blog-grid {
+        grid-template-columns: unset;
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+        width: max-content;
+    }
+
+    .blog-card {
+        width: 75vw;
+        max-width: 300px;
+        flex-shrink: 0;
+    }
+
+     .events-grid .event-card:last-child {
+        margin-right: 22px;      /* matches the left padding of the section */
+    }
+
+    .blog-grid .blog-card:last-child {
+        margin-right: 22px;
+    }
+
+    /* ─── MEMBER OF THE MONTH ─── */
+    .motm-section {
+        padding: 50px 20px;
+    }
+
+    .motm-card {
+        flex-direction: column;  /* stacks photo above text */
+        align-items: center;
+        gap: 24px;
+        padding: 30px 24px;
+        text-align: center;
+    }
+
+    .motm-photo {
+        width: 140px;
+        height: 140px;
+    }
+
+    .motm-badge {
+        justify-content: center;
+    }
+
+    .motm-quote {
+        border-left: none;                              /* remove left border */
+        border-top: 3px solid rgba(255,255,255,0.3);    /* replace with top border */
+        padding-left: 0;
+        padding-top: 16px;
+        text-align: center;
+    }
+    
+
+    /* ─── SOCIAL STRIP ─── */
+    .social-strip {
+        padding: 40px 20px;
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sponsors-section {
+        width: 100%;
+        padding: 40px 20px;
+    }
+
+    .sponsors-grid {
+        flex-direction: column;  /* stack vertically on mobile */
+        gap: 30px;
+    }
+
+    .sponsors-separator {
+        width: 60px;             /* horizontal line between stacked sponsors */
+        height: 1px;
+    }
+
+    .sponsor-item {
+        padding: 10px 40px;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 40px 20px;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .footer-links {
+        align-items: center;    /* center the links when stacked */
+        gap: 12px;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+}
+
