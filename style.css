@@ -1,5 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -602,6 +607,57 @@ header {
     border-color: beige !important;
 }
 
+/* ─── PETROBOWL NAV LINK — special styled entry ─── */
+.nav-link--petrobowl {
+    position: relative;
+    color: beige !important;
+    border-left-color: rgba(212, 168, 90, 0.5) !important;
+}
+
+/* Subtle beige glow behind the row */
+.nav-link--petrobowl::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(212, 168, 90, 0.08),
+        transparent
+    );
+    border-radius: 0 8px 8px 0;
+    pointer-events: none;
+}
+
+.nav-link--petrobowl i {
+    color: var(--pb-accent, #d4a85a) !important;
+}
+
+.nav-link--petrobowl:hover {
+    background: rgba(212, 168, 90, 0.15) !important;
+    border-left-color: beige !important;
+}
+
+/* ─── PLAY badge pill ─── */
+.nav-petrobowl-badge {
+    margin-left: auto;
+    padding: 2px 7px;
+    border-radius: 50px;
+    background: rgba(212, 168, 90, 0.25);
+    border: 1px solid rgba(212, 168, 90, 0.6);
+    color: beige;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    flex-shrink: 0;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link--petrobowl:hover .nav-petrobowl-badge {
+    background: rgba(212, 168, 90, 0.4);
+    border-color: beige;
+}
+
 /* ─── OVERLAY ─── */
 .nav-overlay {
     display: none;
@@ -1202,6 +1258,140 @@ header {
     gap: 24px;
 }
 
+/* ─── SCROLL TO TOP BUTTON ─── */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: calc(15vw + 20px);      /* sits to the left of the nav bar */
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(34, 34, 44, 0.8), rgba(5, 34, 199, 0.8));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    z-index: 150;
+    opacity: 0;                     /* hidden by default */
+    transform: translateY(20px);    /* slightly below final position */
+    transition: opacity 0.3s ease,
+                transform 0.3s ease,
+                background 0.2s ease;
+    pointer-events: none;           /* unclickable when hidden */
+}
+
+.scroll-top-btn.visible {
+    opacity: 1;
+    transform: translateY(0);       /* slides up into position */
+    pointer-events: auto;           /* clickable when visible */
+}
+
+.scroll-top-btn:hover {
+    background: linear-gradient(135deg, rgba(34, 34, 44, 1), rgba(5, 34, 199, 1));
+    border-color: beige;
+}
+
+/* ─── PAGE LOADER ─── */
+.page-loader {
+    position: fixed;
+    inset: 0;                       /* covers entire viewport */
+    background: linear-gradient(135deg, rgb(34, 34, 44), rgb(5, 34, 199));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;                  /* above absolutely everything */
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;             /* fully invisible and non-interactive */
+}
+
+/* ─── LOADER CONTENT ─── */
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: loaderFadeIn 0.5s ease forwards;  /* content fades in */
+}
+
+@keyframes loaderFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── LOGO ─── */
+.loader-logo {
+    height: 80px;
+    background: white;
+    border-radius: 12px;
+    padding: 8px;
+    animation: loaderPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes loaderPulse {
+    0%, 100% { transform: scale(1);    opacity: 1;    }
+    50%       { transform: scale(1.05); opacity: 0.85; }
+}
+
+/* ─── TEXT ─── */
+.loader-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.loader-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.loader-subtitle {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 2px;
+}
+
+.loader-chapter {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-style: italic;
+}
+
+/* ─── PROGRESS BAR ─── */
+.loader-bar {
+    width: 200px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, beige, white);
+    border-radius: 3px;
+    transition: width 0.05s linear;  /* JS updates this smoothly */
+}
+
 /* RESPONSIVENESS */
 @media (max-width: 768px) {
 
@@ -1604,6 +1794,11 @@ header {
 
     .footer-social {
         justify-content: center;
+    }
+
+    .scroll-top-btn {
+        bottom: 20px;
+        right: 20px;               /* bottom right corner on mobile */
     }
 }
 

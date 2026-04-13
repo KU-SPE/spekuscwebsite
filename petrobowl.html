@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petrobowl | SPEKUSC</title>
+    <link rel="icon" href="images/spe_vert_blue.svg">
+
+    <!-- Google Fonts: Playfair Display (body, inherited from main site) + Bebas Neue (game display numbers) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main site stylesheet (nav, footer, global resets) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Petrobowl-specific stylesheet -->
+    <link rel="stylesheet" href="petrobowl.css">
+</head>
+<body class="petrobowl-page">
+
+    <!-- ============================================================
+         GLOBAL SITE NAV
+         Copied from main site — full nav with hamburger mobile drawer
+         ============================================================ -->
+   <!-- ─── GLOBAL SITE NAV (copied from index.html) ─── -->
+    <nav class="nav-bar" id="nav-bar">
+
+        <!-- ─── BRANDING ─── -->
+        <div class="nav-brand">
+            <img src="images/spe_vert_blue.svg" alt="SPE Logo" class="nav-brand-logo">
+            <div class="nav-brand-text">
+                <span class="nav-brand-name">SPEKUSC</span>
+                <span class="nav-brand-sub">Student Chapter</span>
+            </div>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <!-- ─── CLOSE BUTTON (mobile only) ─── -->
+        <button class="nav-close" id="nav-close" aria-label="Close navigation">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- ─── NAV LINKS ─── -->
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">
+                    <i class="fa fa-home"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="index.html#about" class="nav-link">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>About Us</span>
+                </a>
+            </li>
+            <li class="nav-item has-dropdown">
+                <a href="index.html#leadership" class="nav-link">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Leadership</span>
+                    <i class="fa-solid fa-chevron-down nav-chevron"></i>
+                </a>
+                <ul class="dropdown">
+                    <li><a href="index.html#student-committee">Student Committee</a></li>
+                    <li><a href="index.html#board">Board</a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a href="index.html#activities" class="nav-link">
+                    <i class="fa fa-calendar"></i>
+                    <span>Activities</span>
+                </a>
+            </li>
+
+            <!-- ─── PETROBOWL — active on this page ─── -->
+            <li class="nav-item active">
+                <a href="petrobowl.html" class="nav-link nav-link--petrobowl">
+                    <i class="fa-solid fa-oil-well"></i>
+                    <span>Petrobowl</span>
+                    <span class="nav-petrobowl-badge">PLAY</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="index.html#merchandise" class="nav-link">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Merchandise</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="index.html#resources" class="nav-link">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Student Resources</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="index.html#stories" class="nav-link">
+                    <i class="fa fa-history"></i>
+                    <span>SPEKUSC Stories</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="index.html#blogs" class="nav-link">
+                    <i class="fa-solid fa-blog"></i>
+                    <span>Blogs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="index.html#contact" class="nav-link">
+                    <i class="fa-solid fa-address-book"></i>
+                    <span>Contact Us</span>
+                </a>
+            </li>
+
+            <div class="nav-divider"></div>
+
+            <li class="nav-item">
+                <a href="index.html#join" class="nav-link nav-link--cta">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Join SPE</span>
+                </a>
+            </li>
+        </ul>
+
+    </nav>
+
+    <!-- ─── MOBILE HAMBURGER BUTTON ─── -->
+    <!-- Sits outside the nav, fixed to the viewport corner -->
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <!-- ─── OVERLAY ─── -->
+    <div class="nav-overlay" id="nav-overlay"></div>
+
+
+    <!-- ============================================================
+         MAIN PAGE WRAPPER
+         Everything below nav lives here
+         ============================================================ -->
+    <main class="petrobowl-main">
+
+
+        <!-- ========================================================
+             SECTION 1: HERO
+             Visible on page load. Hides when game starts.
+             ======================================================== -->
+        <section class="pb-hero" id="pbHero">
+
+            <!-- Animated background oil drop particles (CSS driven) -->
+            <div class="pb-particles">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+            </div>
+
+            <!-- Hero content -->
+            <div class="pb-hero-content">
+
+                <!-- Badge: official event marker -->
+                <div class="pb-official-badge">
+                    <i class="fas fa-trophy"></i>
+                    SPE Official Student Competition
+                </div>
+
+                <!-- Main heading -->
+                <h1 class="pb-hero-title">
+                    <span class="pb-title-line1">PETROBOWL</span>
+                    <span class="pb-title-line2">CHALLENGE</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="pb-hero-subtitle">
+                    Test your E&amp;P knowledge against the clock.<br>
+                    How deep does your reservoir of knowledge go?
+                </p>
+
+                <!-- Persistent stats: pulled from localStorage -->
+                <div class="pb-hero-stats">
+                    <div class="pb-stat-chip">
+                        <i class="fas fa-star"></i>
+                        <span>Best Score: <strong id="heroStatScore">0</strong></span>
+                    </div>
+                    <div class="pb-stat-chip">
+                        <i class="fas fa-fire"></i>
+                        <span>Best Streak: <strong id="heroStatStreak">0</strong>×</span>
+                    </div>
+                    <div class="pb-stat-chip">
+                        <i class="fas fa-gamepad"></i>
+                        <span>Games Played: <strong id="heroStatGames">0</strong></span>
+                    </div>
+                </div>
+
+                <!-- Mode selector -->
+                <div class="pb-mode-selector">
+                    <!-- Practice mode button -->
+                    <button class="pb-mode-btn active" id="modePractice" data-mode="practice">
+                        <i class="fas fa-seedling"></i>
+                        <span class="pb-mode-name">Practice</span>
+                        <span class="pb-mode-desc">No penalty · Learn as you play</span>
+                    </button>
+
+                    <!-- Challenge mode button -->
+                    <button class="pb-mode-btn" id="modeChallenge" data-mode="challenge">
+                        <i class="fas fa-bolt"></i>
+                        <span class="pb-mode-name">Challenge</span>
+                        <span class="pb-mode-desc">−50 penalty · 2 appeals · Full rules</span>
+                    </button>
+                </div>
+
+                <!-- Start game CTA -->
+                <button class="pb-start-btn" id="startBtn">
+                    <i class="fas fa-play"></i>
+                    Enter the Bowl
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 2: GAME ARENA
+             Hidden initially. Slides in when game starts.
+             ======================================================== -->
+        <section class="pb-arena" id="pbArena" aria-live="polite">
+
+            <!-- Top HUD: progress + score + streak + challenge button -->
+            <div class="pb-hud">
+
+                <!-- Left: question counter -->
+                <div class="pb-hud-left">
+                    <span class="pb-q-counter">
+                        Q <span id="hudQNum">1</span><span class="pb-q-of">/10</span>
+                    </span>
+                    <!-- Mode badge -->
+                    <span class="pb-mode-badge" id="hudModeBadge">PRACTICE</span>
+                </div>
+
+                <!-- Centre: streak indicator (hidden until streak ≥ 2) -->
+                <div class="pb-hud-centre">
+                    <div class="pb-streak" id="streakDisplay" hidden>
+                        <i class="fas fa-fire"></i>
+                        <span id="streakCount">0</span>× Streak
+                    </div>
+                </div>
+
+                <!-- Right: live score + challenge + quit -->
+                <div class="pb-hud-right">
+                    <div class="pb-live-score">
+                        <i class="fas fa-star"></i>
+                        <span id="hudScore">0</span>
+                    </div>
+                    <!-- Challenge (appeal) button — Challenge mode only -->
+                    <button class="pb-challenge-btn" id="challengeBtn" hidden title="Skip this question (2 per game)">
+                        <i class="fas fa-flag"></i>
+                        <span id="challengeLeft">2</span>
+                    </button>
+                    <!-- Quit game -->
+                    <button class="pb-quit-btn" id="quitBtn" title="Quit game">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Progress bar: fills as questions advance -->
+            <div class="pb-progress-track">
+                <div class="pb-progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Question card: the main game card -->
+            <div class="pb-card" id="questionCard">
+
+                <!-- Card header: timer + category badge -->
+                <div class="pb-card-header">
+
+                    <!-- Circular SVG countdown timer -->
+                    <div class="pb-timer-wrap">
+                        <svg class="pb-timer-svg" viewBox="0 0 60 60" aria-hidden="true">
+                            <!-- Background ring -->
+                            <circle class="pb-timer-bg" cx="30" cy="30" r="26"/>
+                            <!-- Countdown ring — stroke-dashoffset animates via JS -->
+                            <circle class="pb-timer-ring" id="timerRing" cx="30" cy="30" r="26"/>
+                        </svg>
+                        <!-- Countdown number in centre -->
+                        <span class="pb-timer-num" id="timerNum">20</span>
+                    </div>
+
+                    <!-- Category badge -->
+                    <div class="pb-category-badge" id="categoryBadge">
+                        <span id="categoryIcon">⚙️</span>
+                        <span id="categoryLabel">Reservoir</span>
+                    </div>
+
+                    <!-- Difficulty pip -->
+                    <div class="pb-difficulty" id="difficultyBadge">
+                        <span class="pip active"></span>
+                        <span class="pip"></span>
+                        <span class="pip"></span>
+                    </div>
+
+                </div>
+
+                <!-- Question text -->
+                <p class="pb-question-text" id="questionText">
+                    Loading question...
+                </p>
+
+                <!-- Answer buttons grid: 2×2 on desktop, 1 col on mobile -->
+                <div class="pb-answers-grid" id="answersGrid">
+                    <!-- Buttons injected by JS -->
+                </div>
+
+                <!-- Next button: appears only after an answer is selected -->
+                <button class="pb-next-btn" id="nextBtn" hidden>
+                    Next Question <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+            <!-- Floating score popup container (popups spawned here by JS) -->
+            <div class="pb-popup-container" id="popupContainer" aria-hidden="true"></div>
+
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 3: RESULTS SCREEN
+             Replaces game arena after Q10. Hidden initially.
+             ======================================================== -->
+        <section class="pb-results" id="pbResults" hidden>
+
+            <div class="pb-results-card">
+
+                <!-- Animated SVG score ring -->
+                <div class="pb-score-ring-wrap">
+                    <svg class="pb-score-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle class="pb-ring-bg" cx="60" cy="60" r="52"/>
+                        <circle class="pb-ring-fill" id="scoreRingFill" cx="60" cy="60" r="52"/>
+                    </svg>
+                    <!-- Score percentage in centre -->
+                    <div class="pb-ring-centre">
+                        <span class="pb-ring-pct" id="resultPct">0%</span>
+                        <span class="pb-ring-pts" id="resultPts">0 pts</span>
+                    </div>
+                </div>
+
+                <!-- Star rating -->
+                <div class="pb-stars" id="resultStars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+
+                <!-- Tier label -->
+                <h2 class="pb-result-tier" id="resultTier">Petrobowl Champion</h2>
+
+                <!-- Flavour comment from your JS comment arrays -->
+                <p class="pb-result-comment" id="resultComment"></p>
+
+                <!-- Stat grid -->
+                <div class="pb-result-stats">
+                    <div class="pb-result-stat">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="pb-rs-label">Correct</span>
+                        <span class="pb-rs-value" id="rsCorrect">0/10</span>
+                    </div>
+                    <div class="pb-result-stat">
+                        <i class="fas fa-times-circle"></i>
+                        <span class="pb-rs-label">Wrong</span>
+                        <span class="pb-rs-value" id="rsWrong">0/10</span>
+                    </div>
+                    <div class="pb-result-stat">
+                        <i class="fas fa-fire"></i>
+                        <span class="pb-rs-label">Best Streak</span>
+                        <span class="pb-rs-value" id="rsBestStreak">0×</span>
+                    </div>
+                    <div class="pb-result-stat">
+                        <i class="fas fa-bolt"></i>
+                        <span class="pb-rs-label">Fastest Answer</span>
+                        <span class="pb-rs-value" id="rsFastest">—</span>
+                    </div>
+                    <div class="pb-result-stat">
+                        <i class="fas fa-flag"></i>
+                        <span class="pb-rs-label">Challenges Used</span>
+                        <span class="pb-rs-value" id="rsChallenges">0/2</span>
+                    </div>
+                    <div class="pb-result-stat">
+                        <i class="fas fa-clock"></i>
+                        <span class="pb-rs-label">Avg Speed</span>
+                        <span class="pb-rs-value" id="rsAvgSpeed">—</span>
+                    </div>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="pb-result-actions">
+                    <button class="pb-action-btn pb-action-primary" id="playAgainBtn">
+                        <i class="fas fa-redo"></i> Play Again
+                    </button>
+                    <button class="pb-action-btn pb-action-secondary" id="reviewBtn">
+                        <i class="fas fa-list"></i> Review Answers
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Review panel: expands below results on Review click -->
+            <div class="pb-review-panel" id="reviewPanel" hidden>
+                <h3 class="pb-review-title">Answer Review</h3>
+                <!-- Review items injected by JS -->
+                <div id="reviewList"></div>
+                <button class="pb-action-btn pb-action-secondary pb-review-close" id="closeReviewBtn">
+                    <i class="fas fa-chevron-up"></i> Close Review
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- ========================================================
+             SECTION 4: ABOUT PETROBOWL STRIP
+             Always visible below game/hero
+             ======================================================== -->
+        <section class="pb-about-strip">
+            <div class="pb-about-grid">
+
+                <!-- What is Petrobowl -->
+                <div class="pb-about-card">
+                    <div class="pb-about-icon"><i class="fas fa-trophy"></i></div>
+                    <h3>What is SPE Petrobowl?</h3>
+                    <p>
+                        Founded in 2002, Petrobowl is SPE's largest student competition —
+                        a fast-paced quiz covering technical and non-technical E&amp;P topics.
+                        32 teams from 6 global super-regions compete annually at ATCE.
+                        SPEKUSC competes in the <strong>Africa Super Region</strong>.
+                    </p>
+                </div>
+
+                <!-- How to prepare -->
+                <div class="pb-about-card">
+                    <div class="pb-about-icon"><i class="fas fa-book-open"></i></div>
+                    <h3>How to Prepare</h3>
+                    <ul class="pb-study-list">
+                        <li><a href="https://petrowiki.spe.org" target="_blank" rel="noopener">SPE PetroWiki</a></li>
+                        <li><a href="https://www.eia.gov" target="_blank" rel="noopener">U.S. EIA</a></li>
+                        <li><a href="https://www.opec.org" target="_blank" rel="noopener">OPEC.org</a></li>
+                        <li><a href="https://jpt.spe.org" target="_blank" rel="noopener">Journal of Petroleum Technology</a></li>
+                        <li>Daniel Yergin — <em>The Prize</em> &amp; <em>The New Map</em></li>
+                    </ul>
+                </div>
+
+                <!-- Competition calendar -->
+                <div class="pb-about-card">
+                    <div class="pb-about-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Competition Calendar</h3>
+                    <p>
+                        Regional Qualifiers run early each year across Africa.
+                        Top teams advance to represent SPEKUSC internationally.
+                    </p>
+                    <div class="pb-calendar-placeholder">
+                        <i class="fas fa-clock"></i>
+                        Next Regional: <strong>TBA</strong>
+                    </div>
+                    <a href="activities.html" class="pb-about-link">View All Activities →</a>
+                </div>
+
+            </div>
+        </section>
+
+
+    </main><!-- end .petrobowl-main -->
+
+
+    <!-- ============================================================
+         GLOBAL FOOTER
+         Identical to main site footer
+         ============================================================ -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="images/spe_vert_blue.svg" alt="SPE Logo" class="footer-logo">
+                <p>Society of Petroleum Engineers<br>Kenyatta University Student Chapter</p>
+            </div>
+            <div class="footer-links">
+                <a href="about.html">About</a>
+                <a href="activities.html">Activities</a>
+                <a href="resources.html">Resources</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p class="footer-copy">&copy; 2025 SPEKUSC. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- ============================================================
+         SCRIPTS
+         Load order matters:
+         1. questions.js   — the question bank array
+         2. petrobowl.js   — all game logic
+         ============================================================ -->
+    <script src="data/questions.js"></script>
+    <script src="petrobowl.js"></script>
+
+</body>
+</html>

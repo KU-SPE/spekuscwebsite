@@ -9,6 +9,20 @@
     <link rel="icon" href="images/spe_vert_blue.svg">
 </head>
 <body>
+    <div class="page-loader" id="page-loader">
+        <div class="loader-content">
+            <img src="images/spe_vert_blue.svg" alt="SPE Logo" class="loader-logo">
+            <div class="loader-text">
+                <span class="loader-title">SPEKUSC</span>
+                <span class="loader-subtitle">Society of Petroleum Engineers</span>
+                <span class="loader-chapter">Kenyatta University Student Chapter</span>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+    
     <header class="header">
         <div class="header-logo">
             <img src="images/spe_vert_blue.svg" alt="SPE Logo">
@@ -75,6 +89,13 @@
                             <a href="#activities" class="nav-link">
                                 <i class="fa fa-calendar"></i>
                                 <span>Activities</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="petrobowl.html" class="nav-link nav-link--petrobowl">
+                                <i class="fa-solid fa-oil-well"></i>
+                                <span>Petrobowl</span>
+                                <span class="nav-petrobowl-badge">PLAY</span>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -435,5 +456,10 @@
         </div>
     </footer>
     <script src="script.js"></script>
+
+    <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
 </body>
 </html>
